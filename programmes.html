@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Programmes - 2STV</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#0b1020;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      width:90%;
+      max-width:1300px;
+      margin:auto;
+    }
+
+    /* HEADER */
+
+    header{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      z-index:999;
+      background:rgba(0,0,0,0.65);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 0;
+    }
+
+    .logo{
+      font-size:2rem;
+      font-weight:800;
+      color:#ffcc00;
+    }
+
+    .logo span{
+      color:white;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:35px;
+    }
+
+    nav ul li a{
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    nav ul li a:hover{
+      color:#ffcc00;
+    }
+
+    .btn-live{
+      padding:12px 22px;
+      background:#ffcc00;
+      color:black;
+      border-radius:40px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .btn-live:hover{
+      background:white;
+      transform:translateY(-2px);
+    }
+
+    /* HERO */
+
+    .hero{
+      height:60vh;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+      url('https://images.unsplash.com/photo-1495020689067-958852a7765e?q=80&w=1600&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+
+    .hero-content{
+      margin-top:60px;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      color:#d6d6d6;
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+      font-size:1.1rem;
+    }
+
+    /* PROGRAMMES */
+
+    .programmes{
+      padding:100px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.8rem;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#bfbfbf;
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+    }
+
+    .programme-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:35px;
+    }
+
+    .programme-card{
+      background:#141b34;
+      border-radius:22px;
+      overflow:hidden;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.06);
+      box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .programme-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 20px 45px rgba(0,0,0,0.45);
+    }
+
+    .programme-image{
+      height:230px;
+      overflow:hidden;
+    }
+
+    .programme-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .programme-card:hover img{
+      transform:scale(1.08);
+    }
+
+    .programme-content{
+      padding:28px;
+    }
+
+    .programme-tag{
+      display:inline-block;
+      background:#ffcc00;
+      color:black;
+      padding:7px 16px;
+      border-radius:30px;
+      font-size:13px;
+      font-weight:600;
+      margin-bottom:18px;
+    }
+
+    .programme-content h3{
+      font-size:1.5rem;
+      margin-bottom:15px;
+    }
+
+    .programme-content p{
+      color:#cfcfcf;
+      line-height:1.8;
+      margin-bottom:25px;
+      font-size:15px;
+    }
+
+    .programme-btn{
+      display:inline-block;
+      padding:12px 22px;
+      background:#ffcc00;
+      color:black;
+      border-radius:40px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .programme-btn:hover{
+      background:white;
+    }
+
+    /* SCHEDULE */
+
+    .schedule{
+      padding:80px 0;
+      background:#11182f;
+    }
+
+    .schedule-table{
+      overflow-x:auto;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:#141b34;
+      border-radius:20px;
+      overflow:hidden;
+    }
+
+    th{
+      background:#ffcc00;
+      color:black;
+      padding:20px;
+      text-align:left;
+    }
+
+    td{
+      padding:20px;
+      border-bottom:1px solid rgba(255,255,255,0.05);
+      color:#d7d7d7;
+    }
+
+    tr:hover{
+      background:rgba(255,255,255,0.03);
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#060912;
+      padding:70px 0 30px;
+    }
+
+    .footer-content{
+      text-align:center;
+    }
+
+    .footer-content h3{
+      font-size:2rem;
+      color:#ffcc00;
+      margin-bottom:15px;
+    }
+
+    .footer-content p{
+      color:#bdbdbd;
+      margin-bottom:25px;
+    }
+
+    .socials{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      margin-bottom:30px;
+    }
+
+    .socials a{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      background:#141b34;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      background:#ffcc00;
+      color:black;
+    }
+
+    .copyright{
+      border-top:1px solid rgba(255,255,255,0.08);
+      padding-top:25px;
+      color:#9e9e9e;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      nav{
+        display:none;
+      }
+
+      .hero h1{
+        font-size:3rem;
+      }
+    }
+
+    @media(max-width:600px){
+
+      .hero{
+        height:50vh;
+      }
+
+      .hero h1{
+        font-size:2.2rem;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="container navbar">
+
+      <div class="logo">
+        2S<span>TV</span>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="programmes.html">Programmes</a></li>
+          <li><a href="direct.html">Direct</a></li>
+          <li><a href="actualites.html">Actualités</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="#" class="btn-live">
+        LIVE TV
+      </a>
+
+    </div>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Nos Programmes</h1>
+
+      <p>
+        Retrouvez toutes vos émissions préférées, les débats, les journaux,
+        le sport et le divertissement sur 2STV.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- PROGRAMMES -->
+
+  <section class="programmes">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Programmes Populaires</h2>
+
+        <p>
+          Une programmation moderne et variée pour tous les Sénégalais.
+        </p>
+
+      </div>
+
+      <div class="programme-grid">
+
+        <!-- CARD -->
+
+        <div class="programme-card">
+
+          <div class="programme-image">
+            <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1200&auto=format&fit=crop" alt="">
+          </div>
+
+          <div class="programme-content">
+
+            <span class="programme-tag">
+              Actualité
+            </span>
+
+            <h3>Journal Télévisé</h3>
+
+            <p>
+              Toute l’actualité nationale et internationale avec nos journalistes.
+            </p>
+
+            <a href="journal.html" class="programme-btn">
+              Voir Plus
+            </a>
+
+          </div>
+
+        </div>
+
+        <!-- CARD -->
+
+        <div class="programme-card">
+
+          <div class="programme-image">
+            <img src="https://www.afriquenarratif.com/assets/images/demo-seven/posts/lutte-senegalaise-afrique.jpg" alt="">
+          </div>
+
+          <div class="programme-content">
+
+            <span class="programme-tag">
+              Sport
+            </span>
+
+            <h3>2STV Sport</h3>
+
+            <p>
+              Football, lutte sénégalaise et grands événements sportifs.
+            </p>
+
+            <a href="#" class="programme-btn">
+              Voir Plus
+            </a>
+
+          </div>
+
+        </div>
+
+        <!-- CARD -->
+
+        <div class="programme-card">
+
+          <div class="programme-image">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop" alt="">
+          </div>
+
+          <div class="programme-content">
+
+            <span class="programme-tag">
+              Culture
+            </span>
+
+            <h3>Culture & Musique</h3>
+
+            <p>
+              Découvrez les artistes sénégalais et la richesse culturelle du pays.
+            </p>
+
+            <a href="#" class="programme-btn">
+              Voir Plus
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- HORAIRES -->
+
+  <section class="schedule">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Grille des Programmes</h2>
+
+        <p>
+          Consultez les horaires de diffusion de vos émissions favorites.
+        </p>
+
+      </div>
+
+      <div class="schedule-table">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>Heure</th>
+              <th>Programme</th>
+              <th>Catégorie</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>08:00</td>
+              <td>Matin Sénégal</td>
+              <td>Magazine</td>
+            </tr>
+
+            <tr>
+              <td>13:00</td>
+              <td>Journal Télévisé</td>
+              <td>Actualité</td>
+            </tr>
+
+            <tr>
+              <td>18:00</td>
+              <td>2STV Sport</td>
+              <td>Sport</td>
+            </tr>
+
+            <tr>
+              <td>21:00</td>
+              <td>Débat Politique</td>
+              <td>Talk Show</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container footer-content">
+
+      <h3>2STV</h3>
+
+      <p>
+        La télévision sénégalaise moderne et proche du peuple.
+      </p>
+
+      <div class="socials">
+
+        <a href="#">F</a>
+        <a href="#">I</a>
+        <a href="#">Y</a>
+        <a href="#">T</a>
+
+      </div>
+
+      <div class="copyright">
+        © 2026 2STV - Tous droits réservés.
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
